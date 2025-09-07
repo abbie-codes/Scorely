@@ -1,0 +1,69 @@
+﻿@page "/register"
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Register - Scorely</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small">
+    <MudPaper Class="pa-8 mt-8">
+        <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-4">Join Scorely</MudText>
+        <MudText Typo="Typo.body2" Align="Align.Center" Class="mb-6" Color="Color.Secondary">
+            Start predicting Premier League scores with your friends!
+        </MudText>
+
+        <EditForm Model="@registerModel" OnValidSubmit="@HandleRegister">
+            <DataAnnotationsValidator />
+
+            <MudTextField @bind-Value="registerModel.DisplayName"
+                          Label="Display Name"
+                          Variant="Variant.Outlined"
+                          Class="mb-4"
+                          For="@(() => registerModel.DisplayName)"
+                          HelperText="This is how you'll appear in leagues" />
+
+            <MudTextField @bind-Value="registerModel.Email"
+                          Label="Email"
+                          InputType="InputType.Email"
+                          Variant="Variant.Outlined"
+                          Class="mb-4"
+                          For="@(() => registerModel.Email)" />
+
+            <MudTextField @bind-Value="registerModel.Password"
+                          Label="Password"
+                          InputType="InputType.Password"
+                          Variant="Variant.Outlined"
+                          Class="mb-4"
+                          For="@(() => registerModel.Password)"
+                          HelperText="Minimum 6 characters" />
+
+            <MudTextField @bind-Value="registerModel.ConfirmPassword"
+                          Label="Confirm Password"
+                          InputType="InputType.Password"
+                          Variant="Variant.Outlined"
+                          Class="mb-4"
+                          For="@(() => registerModel.ConfirmPassword)" />
+
+            <MudButton ButtonType="ButtonType.Submit"
+                       Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       FullWidth="true"
+                       Class="mb-4"
+                       Disabled="@isLoading">
+                @if (isLoading)
+                {
+                    <MudProgressCircular Size="Size.Small" Indeterminate="true" />
+                    <MudText Class="ml-2">Creating account...</MudText>
+                }
+                else
+                {
+                    <MudText>Create Account</MudText>
+                }
+            </MudButton>
+        </EditForm>
+
+        <MudDivider Class="mb-4" />
+
+        <MudButton Href="/login" Variant="Variant.Text" FullWidth="true">
+            Already have an account? Sign in here
+        </MudButton>
+    </MudPaper>
+</MudContainer>

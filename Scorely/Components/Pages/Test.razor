@@ -1,0 +1,22 @@
+﻿@page "/test"
+@inject ScorelyDbContext DbContext
+
+<h3>Database Test</h3>
+
+<p>Database connection: @(isConnected ? "✅ Connected" : "❌ Failed")</p>
+
+@code {
+    private bool isConnected = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+           isConnected = await DbContext.Database.CanConnectAsync();
+        }
+        catch
+        {
+            isConnected = false;
+        }
+    }
+}
